@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Arsenal+SC:ital,wght@0,400;0,700;1,400;1,700&family=Bellota+Text:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=Commissioner:wght@100..900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Lora:ital,wght@0,400..700;1,400..700&family=Manrope:wght@200..800&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oranienbaum&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poiret+One&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Tenor+Sans&family=Yanone+Kaffeesatz:wght@200..700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="role_panel">
+        <button id="role_admin" onclick="setRole('admin')">Админ</button>
+        <button id="role_user" onclick="setRole('user')">Пользователь</button>
+        <button id="role_guest" onclick="setRole('guest')">Гость</button>
+    </div>
+
+    <header>
+        <img src="/img/Folkner.svg" alt="">
+        <div class="find">
+            <input type="text" placeholder="Поиск...">
+            <img src="/img/Vector.svg" alt="">
+        </div>
+        <div class="exit">
+            <img src="/img/Intersect.png" alt="">
+            <img src="/img/Group.svg" alt="">
+        </div>
+    </header>
+    
+    <main>
+        <div class="info">
+            <img src="/img/Intersect (1).png" alt="">
+            <div class="edit">
+                <div class="container">
+                    <div class="fio">
+                        <h1>Фокеев Кирилл Константа в C# <span id="admin_label">(Админ)</span></h1>
+                        <img src="/img/Vector (1).svg" alt="">
+                    </div>
+                    <div class="description">
+                        <p id="profile_profession">Web дизайнер</p>
+                        <p>|</p>
+                        <p>Оренбург, Россия</p>
+                    </div>
+                    <div class="bio">
+                        <p>1.2К Подписчиков</p>
+                        <p>680 Подписки</p>
+                        <p id="photo_count">245 Фото</p>
+                    </div>
+                </div>
+                <div class="buttons">
+                    <button id="btn_edit" onclick="actionEdit()">Редактировать профиль</button>
+                    <button id="btn_msg" onclick="actionMsg()">Сообщение</button>
+                </div>
+            </div>
+            
+            <div id="modal_msg_box" class="modal_overlay">
+                <div class="modal_content">
+                    <h3>Отправить сообщение</h3>
+                    <p>Кому: Фокеев Кирилл</p>
+                    <textarea id="msg_text" rows="4" placeholder="Введите ваше сообщение..."></textarea>
+                    <div class="modal_buttons">
+                        <button class="btn_close" onclick="closeModals()">Отмена</button>
+                        <button class="btn_save" onclick="sendMessage()">Отправить</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="modal_edit_box" class="modal_overlay">
+                <div class="modal_content">
+                    <h3>Редактировать профиль</h3>
+                    <label>Имя:</label>
+                    <input type="text" id="edit_name" value="Фокеев Кирилл">
+                    <label>Профессия:</label>
+                    <input type="text" id="edit_profession" value="Web_дизайнер">
+                    <label>О себе:</label>
+                    <textarea id="edit_about" rows="3">Суперский программист
+люблю 1С:3
+Обожаю ОКЭИ</textarea>
+                    <div class="modal_buttons">
+                        <button class="btn_close" onclick="closeModals()">Закрыть</button>
+                        <button class="btn_save" onclick="saveProfile()">Сохранить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="columns">
+            <div class="first_column">
+                <div class="about">
+                    <h2>О себе</h2>
+                    <p id="profile_about">Суперский программист
+                        люблю 1С:3
+                        <br>Обожаю ОКЭИ
+                    </p>
+                </div>
+                <div class="photo">
+                    <h2>Фото</h2>
+                    <div class="img">
+                        <img src="/img/Rectangle 15.png" alt="">
+                        <img src="/img/Rectangle 16.png" alt="">
+                        <img src="/img/Rectangle 17.png" alt="">
+                        <img src="/img/Rectangle 18.png" alt="">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="second_column">
+                <div class="news">
+                    <h2>Что у вас нового?</h2>
+                    <div class="find2" id="new_post_form">
+                        <input type="text" id="post_text" placeholder="Поделитесь своими мыслями...">
+                        <div class="icons">
+                            <img src="/img/Group (1).svg" alt="" id="add_photo_btn" title="Добавить фото" onclick="addPhotoToPost()">
+                            <img src="/img/Vector (2).svg" alt="" id="send_post_btn" title="Опубликовать" onclick="createNewPost()">
+                        </div>
+                    </div>
+                    <div id="photo_preview">
+                        <img id="preview_image" src="" alt="Предпросмотр">
+                        <button onclick="removePhotoPreview()">Удалить</button>
+                    </div>
+                    <div id="posts_container">
+                        <div id="original_post">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="third_column">
+                <div class="friends">
+                    <h2>Друзья</h2>
+                    <div class="list">
+                        <div class="friend">
+                            <img src="/img/Ellipse 2.png" alt="">
+                            <p>Андрей</p>
+                        </div>
+                        <div class="friend">
+                            <img src="/img/Ellipse 3.png" alt="">
+                            <p>Генрих</p>
+                        </div>
+                        <div class="friend">
+                            <img src="/img/Ellipse 4.png" alt="">
+                            <p>Геннадий</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="interests">
+                    <h2>Интересы</h2>
+                    <p>Глушить хмельное и егермейстер <br> Кодить 1С <br> ксОЧКА</p>
+                </div>
+                <div class="history">
+                    <h2>Истории</h2>
+                    <div class="story">
+                        <img src="/img/Group 17.png" alt="">
+                        <p>11.11.11</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="column">
+            <img src="/img/Folkner.svg" alt="">
+            <li>Первая лучшая соц.сеть в мире</li>
+        </div>
+        <div class="column">
+            <ul>
+                <li>Главная</li>
+                <li>Группы</li>
+                <li>Сообщения</li>
+                <li>Мой профиль</li>
+            </ul>
+        </div>
+        <div class="column">
+            <ul>
+                <li>Донат</li>
+                <li>Пожертвование</li>
+                <li>Купить накрутку</li>
+                <li>Верификация</li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="client.js"></script>
+</body>
+</html>
